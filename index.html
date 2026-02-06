@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: pink;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Comic Sans MS', cursive;
+    }
+
+    .hearts {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); }
+        100% { transform: translateY(-10vh); }
+    }
+
+    .box {
+        background: #fff;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        z-index: 1;
+        box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        color: #ff3366;
+    }
+
+    button {
+        padding: 10px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+    }
+
+    #yes {
+        background: #ff3366;
+        color: white;
+    }
+
+    #no {
+        background: #999;
+        color: white;
+        position: absolute;
+    }
+</style>
+</head>
+<body onclick="playMusic()">
+
+<audio id="music" loop>
+    <source src="https://dl.sndup.net/dnvm/Dil%20Tu%20Jaan%20Tu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="box">
+    <h1>Will you be my Valentine? 💖🌍</h1>
+    <button id="yes" onclick="yesClick()">YES 💕</button>
+</div>
+
+<button id="no">NO 😅</button>
+
+<script>
+    // Hearts
+    for (let i = 0; i < 40; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+        document.getElementById("hearts").appendChild(heart);
+    }
+
+    // No button runaway
+    const noBtn = document.getElementById("no");
+    noBtn.style.top = "70%";
+    noBtn.style.left = "55%";
+
+    noBtn.addEventListener("mouseover", () => {
+        noBtn.style.top = Math.random() * 80 + "%";
+        noBtn.style.left = Math.random() * 80 + "%";
+    });
+
+    function yesClick() {
+        alert("Yayyy! 💖 Valentine locked 😍");
+    }
+
+    function playMusic() {
+        document.getElementById("music").play();
+    }
+</script>
+
+</body>
+</html>
+
